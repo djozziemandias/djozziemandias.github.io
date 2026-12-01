@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ozzie Mandias</title>
+<meta name="description" content="Ozzie Mandias - DJ. Mixes, socials and press.">
+<meta property="og:title" content="Ozzie Mandias">
+<meta property="og:image" content="logo.png">
+<meta name="theme-color" content="#000000">
+<style>
+:root{--ink:#000;--fg:#f4f4f4;--acc:#b6ff00;--acc2:#00e5ff;--line:rgba(255,255,255,.16)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%;background:var(--ink);color:var(--fg);font-family:"Orbitron","Eurostile","Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+canvas#qr{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(70% 60% at 50% 35%,transparent 0,rgba(0,0,0,.55) 60%,#000 100%)}
+.scan{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.35;background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px)}
+.beam{position:fixed;left:0;right:0;height:140px;z-index:1;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(182,255,0,.10),transparent);animation:beam 7s linear infinite}
+@keyframes beam{from{top:-160px}to{top:100%}}
+main{position:relative;z-index:2;max-width:480px;margin:0 auto;padding:36px 20px 60px;display:flex;flex-direction:column;align-items:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.mark{position:relative;width:100%;max-width:400px;padding:38px 30px;margin-bottom:10px;display:grid;place-items:center}
+.mark .c{position:absolute;width:34px;height:34px;border:3px solid var(--fg);animation:corner 3s ease-in-out infinite}
+.mark .c1{top:0;left:0;border-right:0;border-bottom:0}
+.mark .c2{top:0;right:0;border-left:0;border-bottom:0}
+.mark .c3{bottom:0;left:0;border-right:0;border-top:0}
+.mark .c4{bottom:0;right:0;border-left:0;border-top:0}
+@keyframes corner{50%{border-color:var(--acc);transform:scale(1.12)}}
+.mark img{width:100%;height:auto;display:block;filter:drop-shadow(0 0 18px rgba(182,255,0,.28));animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-7px)}}
+.mark::after{content:"";position:absolute;left:10px;right:10px;height:2px;background:linear-gradient(90deg,transparent,var(--acc),transparent);box-shadow:0 0 16px var(--acc);animation:sweep 3.6s ease-in-out infinite}
+@keyframes sweep{0%,100%{top:8%;opacity:0}15%,85%{opacity:1}50%{top:92%}}
+.tag{margin:12px 0 22px;font-size:.68rem;letter-spacing:.42em;text-transform:uppercase;opacity:.7;text-align:center}
+.tag b{color:var(--acc)}
+.eq{display:flex;gap:3px;height:24px;align-items:flex-end;margin-bottom:28px}
+.eq i{width:4px;background:var(--fg);animation:bar 1s ease-in-out infinite}
+.eq i:nth-child(3n){background:var(--acc)}
+.eq i:nth-child(1){animation-delay:-.1s}.eq i:nth-child(2){animation-delay:-.5s}.eq i:nth-child(3){animation-delay:-.8s}
+.eq i:nth-child(4){animation-delay:-.3s}.eq i:nth-child(5){animation-delay:-.6s}.eq i:nth-child(6){animation-delay:-.9s}
+.eq i:nth-child(7){animation-delay:-.2s}.eq i:nth-child(8){animation-delay:-.7s}.eq i:nth-child(9){animation-delay:-.4s}
+.eq i:nth-child(10){animation-delay:-.15s}.eq i:nth-child(11){animation-delay:-.55s}
+@keyframes bar{0%,100%{height:12%}50%{height:100%}}
+.links{width:100%;display:flex;flex-direction:column;gap:12px}
+.btn{position:relative;display:flex;align-items:center;gap:14px;padding:15px 16px;text-decoration:none;color:var(--fg);font-weight:700;font-size:.95rem;letter-spacing:.12em;text-transform:uppercase;
+background:rgba(10,10,10,.72);border:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px));
+opacity:0;transform:translateX(-26px);animation:in .6s cubic-bezier(.2,.9,.3,1) forwards;transition:background .25s,color .25s,letter-spacing .25s}
+.btn:nth-child(1){animation-delay:.15s}.btn:nth-child(2){animation-delay:.27s}.btn:nth-child(3){animation-delay:.39s}
+.btn:nth-child(4){animation-delay:.51s}.btn:nth-child(5){animation-delay:.63s}.btn:nth-child(6){animation-delay:.75s}
+@keyframes in{to{opacity:1;transform:none}}
+.btn::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--acc);transform:scaleY(0);transform-origin:top;transition:transform .3s}
+.btn::after{content:"";position:absolute;top:0;left:-100%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);transform:skewX(-20deg);transition:left .6s}
+.btn:hover::before,.btn:focus-visible::before{transform:scaleY(1)}
+.btn:hover::after,.btn:focus-visible::after{left:150%}
+.btn:hover,.btn:focus-visible{background:rgba(182,255,0,.10);letter-spacing:.17em;outline:none}
+.btn:active{background:rgba(182,255,0,.22)}
+.ico{width:38px;height:38px;display:grid;place-items:center;font-size:1.05rem;border:1px solid var(--line);flex:none;background:#000}
+.t{flex:1}
+.t small{display:block;font-size:.62rem;font-weight:400;letter-spacing:.2em;opacity:.55;margin-top:3px}
+.arr{opacity:.45;transition:transform .25s,opacity .25s,color .25s}
+.btn:hover .arr{transform:translateX(6px);opacity:1;color:var(--acc)}
+.primary{background:var(--fg);color:#000;border-color:var(--fg);animation:in .6s .05s cubic-bezier(.2,.9,.3,1) forwards,flash 2.8s 1s infinite}
+.primary .ico{background:#000;color:var(--acc);border-color:#000}
+.primary:hover{background:var(--acc);color:#000;letter-spacing:.17em}
+@keyframes flash{0%,100%{filter:drop-shadow(0 0 0 rgba(182,255,0,0))}50%{filter:drop-shadow(0 0 14px rgba(182,255,0,.55))}}
+h2{width:100%;display:flex;align-items:center;gap:12px;margin:28px 0 12px;font-size:.66rem;letter-spacing:.42em;text-transform:uppercase;opacity:.65;font-weight:400}
+h2::after{content:"";flex:1;height:1px;background:var(--line)}
+footer{margin-top:34px;font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;opacity:.4;text-align:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.btn{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="qr"></canvas>
+<div class="vignette"></div><div class="scan"></div><div class="beam"></div>
+<main>
+  <h1 class="sr">Ozzie Mandias</h1>
+  <div class="mark"><i class="c c1"></i><i class="c c2"></i><i class="c c3"></i><i class="c c4"></i><img src="logo.png" alt="Ozzie Mandias"></div>
+  <p class="tag">DJ <b>/</b> House <b>/</b> Culture</p>
+  <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+  <nav class="links">
+    <a class="btn primary" href="https://www.mixcloud.com/ozziemandias/" target="_blank" rel="noopener"><span class="ico">&#9654;</span><span class="t">Listen Now<small>MIXES ON MIXCLOUD</small></span><span class="arr">&#10095;</span></a>
+    <a class="btn" href="https://instagram.com/djozziemandias" target="_blank" rel="noopener"><span class="ico">IG</span><span class="t">Instagram<small>@DJOZZIEMANDIAS</small></span><span class="arr">&#10095;</span></a>
+    <a class="btn" href="https://www.youtube.com/@DJOzzieMandias" target="_blank" rel="noopener"><span class="ico">YT</span><span class="t">YouTube<small>SETS &amp; VIDEOS</small></span><span class="arr">&#10095;</span></a>
+    <a class="btn" href="https://x.com/djozziemandias" target="_blank" rel="noopener"><span class="ico">X</span><span class="t">X<small>@DJOZZIEMANDIAS</small></span><span class="arr">&#10095;</span></a>
+    <a class="btn" href="https://instagram.com/GROOVKulcha" target="_blank" rel="noopener"><span class="ico">GK</span><span class="t">GROOV Kulcha<small>EVENTS &amp; COMMUNITY</small></span><span class="arr">&#10095;</span></a>
+  </nav>
+
+  <h2>Press</h2>
+  <nav class="links">
+    <a class="btn" href="https://boldjourney.com/meet-ozzie-mandias/" target="_blank" rel="noopener"><span class="ico">BJ</span><span class="t">Bold Journey<small>MEET OZZIE MANDIAS</small></span><span class="arr">&#10095;</span></a>
+    <a class="btn" href="https://canvasrebel.com/meet-ozzie-mandias/" target="_blank" rel="noopener"><span class="ico">CR</span><span class="t">Canvas Rebel<small>MEET OZZIE MANDIAS</small></span><span class="arr">&#10095;</span></a>
+  </nav>
+  <footer>&copy; Ozzie Mandias</footer>
+</main>
+<script>
+(function(){
+  var c=document.getElementById("qr"),x=c.getContext("2d"),W,H,S=14,cols,rows,cells,m={x:-999,y:-999};
+  var reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  function build(){
+    W=c.width=innerWidth;H=c.height=innerHeight;cols=Math.ceil(W/S);rows=Math.ceil(H/S);cells=[];
+    for(var i=0;i<cols*rows;i++)cells.push({on:Math.random()<.42,t:Math.random()*100,f:Math.random()});
+  }
+  function finder(cx,cy){
+    x.strokeStyle="rgba(255,255,255,.28)";x.lineWidth=2;x.strokeRect(cx,cy,S*5,S*5);
+    x.fillStyle="rgba(182,255,0,.35)";x.fillRect(cx+S*1.5,cy+S*1.5,S*2,S*2);
+  }
+  function draw(now){
+    x.clearRect(0,0,W,H);
+    for(var r=0;r<rows;r++)for(var q=0;q<cols;q++){
+      var k=cells[r*cols+q],px=q*S,py=r*S;
+      if(!reduce&&now-k.t>1500+k.f*4000){k.on=Math.random()<.42;k.t=now}
+      var dx=px-m.x,dy=py-m.y,near=Math.max(0,1-Math.sqrt(dx*dx+dy*dy)/140);
+      if(k.on||near>0){
+        var a=(k.on?.10+k.f*.08:0)+near*.7;
+        x.fillStyle=near>.05?"rgba(182,255,0,"+a+")":"rgba(255,255,255,"+a+")";
+        x.fillRect(px+1,py+1,S-3,S-3);
+      }
+    }
+    finder(S*2,S*2);finder(W-S*7,S*2);finder(S*2,H-S*7);
+    if(!reduce)requestAnimationFrame(draw);
+  }
+  build();addEventListener("resize",function(){build();if(reduce)draw(0)});
+  addEventListener("pointermove",function(e){m.x=e.clientX;m.y=e.clientY});
+  requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>
